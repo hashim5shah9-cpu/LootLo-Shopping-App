@@ -1,0 +1,69 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter run -d chrome --web-port=5088
+
+## exception
+
+_TypeError: Null check operator used on a null value
+
+```
+#0      loadDwdsDirectory (package:flutter_tools/src/isolated/web_server_utilities.dart:37:52)
+<asynchronous suspension>
+#1      WebAssetServer.start (package:flutter_tools/src/isolated/web_asset_server.dart:315:33)
+<asynchronous suspension>
+#2      WebDevFS.create (package:flutter_tools/src/isolated/devfs_web.dart:205:22)
+<asynchronous suspension>
+#3      ResidentWebRunner.run.<anonymous closure> (package:flutter_tools/src/isolated/resident_web_runner.dart:328:19)
+<asynchronous suspension>
+#4      asyncGuard.<anonymous closure> (package:flutter_tools/src/base/async_guard.dart:108:24)
+<asynchronous suspension>
+```
+
+## flutter doctor
+
+```
+[!] Flutter (Channel stable, 3.41.2, on Microsoft Windows [Version 10.0.19045.6466], locale en-GB) [1,442ms]
+    • Flutter version 3.41.2 on channel stable at C:\flutter
+    ! Warning: `flutter` on your path resolves to D:\flutter\flutter setup\flutter setup\bin\flutter, which is not inside your current Flutter SDK checkout at C:\flutter. Consider adding C:\flutter\bin to the front of your path.
+    ! Warning: `dart` on your path resolves to D:\flutter\flutter setup\flutter setup\bin\dart, which is not inside your current Flutter SDK checkout at C:\flutter. Consider adding C:\flutter\bin to the front of your path.
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 90673a4eef (6 months ago), 2026-02-18 13:54:59 -0800
+    • Engine revision 6c0baaebf7
+    • Dart version 3.11.0
+    • DevTools version 2.54.1
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+    • If those were intentional, you can disregard the above warnings; however it is recommended to use "git" directly to perform update checks and upgrades.
+
+[✓] Windows Version (10 Pro 64-bit, 22H2, 2009) [4.0s]
+
+[✓] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [16.0s]
+    • Android SDK at C:\Users\Hp\AppData\Local\Android\sdk
+    • Emulator version 36.4.9.0 (build_id 14788078) (CL:N/A)
+    • Platform android-36.1, build-tools 36.1.0
+    • Java binary at: D:\flutter\android setup\jbr\bin\java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 21.0.9+-14649483-b1163.86)
+    • All Android licenses accepted.
+
+[✓] Chrome - develop for the web [326ms]
+    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[✓] Visual Studio - develop Windows apps (Visual Studio Build Tools 2026 18.3.2) [324ms]
+    • Visual Studio at C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools
+    • Visual Studio Build Tools 2026 version 18.3.11520.95
+    • Windows 10 SDK version 10.0.26100.0
+
+[✓] Connected device (3 available) [466ms]
+    • Windows (desktop) • windows • windows-x64    • Microsoft Windows [Version 10.0.19045.6466]
+    • Chrome (web)      • chrome  • web-javascript • Google Chrome 150.0.7871.187
+    • Edge (web)        • edge    • web-javascript • Microsoft Edge 151.0.4129.59
+
+[✓] Network resources [1,687ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 1 category.
+```
