@@ -46,11 +46,17 @@ class RewardsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            ...rewards.map((reward) => _RewardTile(
-                  reward: reward,
-                  isCurrentDay: reward.day == currentStreakDay,
-                  onClaim: () => rewardsProvider.claimReward(reward.day),
-                )),
+            ...rewards.map((reward) {
+              final now = DateTime.now();
+              final today = DateTime(now.year, now.month, now.day);
+              final rewardDate = DateTime(reward.date.year, reward.date.month, reward.date.day);
+              final isToday = rewardDate == today;
+              return _RewardTile(
+                reward: reward,
+                isToday: isToday,
+                onClaim: () => rewardsProvider.claimReward(reward.day),
+              );
+            }),
             const SizedBox(height: 32),
           ],
         ),
@@ -228,18 +234,18 @@ class _DayDot extends StatelessWidget {
 class _RewardTile extends StatelessWidget {
   const _RewardTile({
     required this.reward,
-    required this.isCurrentDay,
+    required this.isToday,
     required this.onClaim,
   });
 
   final DailyReward reward;
-  final bool isCurrentDay;
+  final bool isToday;
   final VoidCallback onClaim;
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final canClaim = isCurrentDay && !reward.isClaimed;
+    final canClaim = isToday && !reward.isClaimed;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -324,13 +330,15 @@ class _RewardTile extends StatelessWidget {
             child: Text(
               reward.isClaimed
                   ? 'Claimed'
-                  : '+${reward.coins}',
+                  : isToday
+                      ? '+${reward.coins}'
+                      : 'Locked',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: reward.isClaimed
                     ? AppColors.success
-                    : canClaim
+                    : isToday
                         ? AppColors.primary
                         : (isDark ? AppColors.textMutedDark : AppColors.textMutedLight),
               ),

@@ -43,7 +43,11 @@ class _LootLoAppState extends State<_LootLoApp> {
             textDirection: TextDirection.ltr,
             child: Theme(
               data: ThemeData(useMaterial3: true, colorSchemeSeed: AppColors.primary),
-              child: Material(child: SplashScreen(onComplete: () {})),
+              child: Material(
+                child: SizedBox.expand(
+                  child: SplashScreen(onComplete: () {}),
+                ),
+              ),
             ),
           )
         : widget.child;

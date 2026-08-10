@@ -12,7 +12,6 @@ import '../../catalog/screens/product_list_screen.dart';
 import '../../catalog/models/product.dart';
 import '../widgets/banner_carousel.dart';
 import '../widgets/category_grid.dart';
-import '../widgets/deals_section.dart';
 import '../widgets/product_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -185,7 +184,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         const SizedBox(height: 20),
         FadeInWidget(
           delay: const Duration(milliseconds: 200),
-          child: BannerCarousel(banners: MockData.banners),
+          child: BannerCarousel(
+            banners: MockData.banners,
+            onBannerTap: (banner) {
+              switch (banner.id) {
+                case 'b1':
+                  context.push('/shop', extra: const ProductListArgs(flashSaleOnly: true, title: 'Flash Sale'));
+                  break;
+                case 'b2':
+                  context.push('/shop', extra: const ProductListArgs(title: 'New Season'));
+                  break;
+                case 'b3':
+                  context.push('/shop', extra: const ProductListArgs(title: 'Free Shipping'));
+                  break;
+                case 'b4':
+                  context.push('/azadi-sale');
+                  break;
+              }
+            },
+          ),
         ),
         const SizedBox(height: 28),
         FadeInWidget(
@@ -226,7 +243,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         const SizedBox(height: 28),
         FadeInWidget(
           delay: const Duration(milliseconds: 460),
-          child: const DealsSection(),
+          child: _AzadiBanner(),
         ),
         const SizedBox(height: 28),
         FadeInWidget(
@@ -329,7 +346,7 @@ class _SearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
-      onTap: () => context.push('/shop?q='),
+      onTap: () => _openSearch(context),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -417,6 +434,197 @@ class _SearchBar extends StatelessWidget {
                 Icons.tune_rounded,
                 color: isDark ? AppColors.secondary : AppColors.primary,
                 size: 18,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openSearch(BuildContext context) {
+    final controller = TextEditingController();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final isDark = Theme.of(ctx).brightness == Brightness.dark;
+        return Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E1E2E) : Colors.white,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 16),
+                  decoration: BoxDecoration(
+                    color: isDark ? Colors.white24 : Colors.black12,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                TextField(
+                  controller: controller,
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    hintText: 'Search products, brands...',
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    filled: true,
+                    fillColor: isDark ? Colors.white10 : Colors.grey.shade100,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                  onSubmitted: (value) {
+                    Navigator.pop(ctx);
+                    if (value.trim().isNotEmpty) {
+                      context.push('/shop?q=${Uri.encodeComponent(value.trim())}');
+                    }
+                  },
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _QuickChip(
+                      label: 'Electronics',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        context.push('/shop', extra: const ProductListArgs(category: 'Electronics', title: 'Electronics'));
+                      },
+                    ),
+                    _QuickChip(
+                      label: 'Fashion',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        context.push('/shop', extra: const ProductListArgs(category: 'Fashion', title: 'Fashion'));
+                      },
+                    ),
+                    _QuickChip(
+                      label: 'Flash Sale',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        context.push('/shop', extra: const ProductListArgs(flashSaleOnly: true, title: 'Flash Sale'));
+                      },
+                    ),
+                    _QuickChip(
+                      label: 'Home',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        context.push('/shop', extra: const ProductListArgs(category: 'Home', title: 'Home'));
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _QuickChip extends StatelessWidget {
+  const _QuickChip({required this.label, required this.isDark, required this.onTap});
+  final String label;
+  final bool isDark;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionChip(
+      label: Text(label, style: const TextStyle(fontSize: 13)),
+      onPressed: onTap,
+      backgroundColor: isDark ? Colors.white10 : Colors.grey.shade100,
+    );
+  }
+}
+
+class _AzadiBanner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.push('/azadi-sale'),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFF006400), Color(0xFF00A550), Color(0xFF006400)],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF006400).withValues(alpha: 0.35),
+              blurRadius: 14,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Text('🇵🇰', style: TextStyle(fontSize: 28)),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Azadi Sale',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Up to 60% off | 14 Aug Special',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text(
+                'Shop Now',
+                style: TextStyle(
+                  color: Color(0xFF006400),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],

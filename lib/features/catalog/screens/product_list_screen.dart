@@ -18,6 +18,7 @@ class ProductListArgs {
     this.flashSaleOnly = false,
     this.trendingOnly = false,
     this.featuredOnly = false,
+    this.azadiSaleOnly = false,
   });
 
   final String? category;
@@ -25,6 +26,7 @@ class ProductListArgs {
   final bool flashSaleOnly;
   final bool trendingOnly;
   final bool featuredOnly;
+  final bool azadiSaleOnly;
 }
 
 class ProductListScreen extends StatefulWidget {
@@ -87,6 +89,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
       }
       if (args.featuredOnly) {
         list = list.where((p) => p.isFeatured).toList();
+      }
+      if (args.azadiSaleOnly) {
+        list = list.where((p) => p.isAzadiSale).toList();
       }
     } else if (widget.featuredOnly) {
       list = list.where((p) => p.isFeatured).toList();

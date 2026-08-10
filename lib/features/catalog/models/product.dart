@@ -58,6 +58,7 @@ class Product {
     this.isFeatured = false,
     this.isTrending = false,
     this.isFlashSale = false,
+    this.isAzadiSale = false,
   });
 
   final String id;
@@ -76,6 +77,7 @@ class Product {
   final bool isFeatured;
   final bool isTrending;
   final bool isFlashSale;
+  final bool isAzadiSale;
 
   double get discountPercent =>
       originalPrice == null || originalPrice! <= price
@@ -107,6 +109,7 @@ class Product {
         isFeatured: isFeatured,
         isTrending: isTrending,
         isFlashSale: isFlashSale,
+        isAzadiSale: isAzadiSale,
       );
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -131,6 +134,7 @@ class Product {
         isFeatured: json['isFeatured'] as bool? ?? false,
         isTrending: json['isTrending'] as bool? ?? false,
         isFlashSale: json['isFlashSale'] as bool? ?? false,
+        isAzadiSale: json['isAzadiSale'] as bool? ?? false,
       );
 
   Map<String, dynamic> toJson() => {
@@ -150,5 +154,6 @@ class Product {
         'isFeatured': isFeatured,
         'isTrending': isTrending,
         'isFlashSale': isFlashSale,
+        'isAzadiSale': isAzadiSale,
       };
 }

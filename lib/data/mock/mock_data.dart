@@ -45,6 +45,15 @@ class MockData {
       colorSeed: 0xFF2ECC71,
       actionLabel: 'Learn More',
     ),
+    PromoBanner(
+      id: 'b4',
+      title: 'Azadi Deals',
+      subtitle: 'Up to 60% off | 14 Aug Special',
+      imageUrl:
+          'https://images.unsplash.com/photo-1590073242678-70ee3fc28f8e?w=1200&h=500&fit=crop',
+      colorSeed: 0xFF008000,
+      actionLabel: 'Celebrate',
+    ),
   ];
 
   static final List<Product> products = [
@@ -56,8 +65,8 @@ class MockData {
       category: 'Electronics',
       description:
           'Premium over-ear headphones with active noise cancellation, 40-hour battery life and crystal-clear call quality. Plush memory-foam ear cushions for all-day comfort.',
-      price: 25197,
-      originalPrice: 41997,
+      price: 8999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop',
@@ -93,8 +102,8 @@ class MockData {
       category: 'Electronics',
       description:
           'Track your workouts, heart rate, sleep and 50+ sport modes. 10-day battery, GPS built-in, and water resistant to 50m.',
-      price: 36120,
-      originalPrice: 50120,
+      price: 12999,
+      originalPrice: 19999,
       images: [
         'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&h=800&fit=crop',
@@ -124,8 +133,8 @@ class MockData {
       category: 'Electronics',
       description:
           'Hot-swappable gasket-mounted keyboard with RGB backlight, PBT keycaps and tri-mode connectivity (USB-C, 2.4G, Bluetooth).',
-      price: 20997,
-      originalPrice: 27997,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1595225476474-87563907a212?w=800&h=800&fit=crop',
@@ -181,8 +190,8 @@ class MockData {
       category: 'Electronics',
       description:
           'Ultra-bright 4K QLED display with Dolby Vision, voice control and all your favourite streaming apps built in. Thin bezel design.',
-      price: 125720,
-      originalPrice: 167720,
+      price: 8999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1461151304267-38535e780c79?w=800&h=800&fit=crop',
@@ -209,8 +218,8 @@ class MockData {
       category: 'Electronics',
       description:
           'True wireless earbuds with active noise cancelling, wireless charging case and 30h total playtime. Touch controls with app EQ.',
-      price: 16797,
-      originalPrice: 25197,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=800&h=800&fit=crop',
@@ -315,8 +324,8 @@ class MockData {
       category: 'Electronics',
       description:
           '11-inch 2K display tablet with 128GB storage, quad speakers and an included low-latency stylus. Perfect for notes and media.',
-      price: 69720,
-      originalPrice: 92120,
+      price: 8999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=800&h=800&fit=crop',
@@ -345,8 +354,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Ultra-soft organic cotton hoodie with a relaxed fit, kangaroo pocket and brushed fleece lining. Machine washable.',
-      price: 11197,
-      originalPrice: 16797,
+      price: 8000,
+      originalPrice: 15000,
       images: [
         'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1578768079470-0a1e6e3c88a1?w=800&h=800&fit=crop',
@@ -375,8 +384,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Timeless low-top sneakers with a cushioned sole and premium suede overlays. Available in full size runs.',
-      price: 16797,
-      originalPrice: 23797,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&h=800&fit=crop',
@@ -432,8 +441,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Structured denim jacket in medium-wash with button front, chest pockets and a slightly relaxed fit. A wardrobe staple.',
-      price: 13997,
-      originalPrice: 19597,
+      price: 8000,
+      originalPrice: 15000,
       images: [
         'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1543076499-a6133cb932fd?w=800&h=800&fit=crop',
@@ -460,8 +469,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Flowy midi dress with a delicate floral print, adjustable straps and side pockets. Lightweight breathable viscose.',
-      price: 12460,
-      originalPrice: 18060,
+      price: 8000,
+      originalPrice: 15000,
       images: [
         'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&h=800&fit=crop',
@@ -575,7 +584,7 @@ class MockData {
       category: 'Fashion',
       description:
           'Featherlight running shorts with a built-in liner, zip pocket and reflective details. Moisture-wicking fabric.',
-      price: 8397,
+      price: 8000,
       originalPrice: 12037,
       images: [
         'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800&h=800&fit=crop',
@@ -603,8 +612,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Sleek Chelsea boots in premium leather with elastic side panels, pull tabs and a grippy rubber sole.',
-      price: 22397,
-      originalPrice: 30797,
+      price: 4999,
+      originalPrice: 10999,
       images: [
         'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=800&h=800&fit=crop',
@@ -792,8 +801,8 @@ class MockData {
       category: 'Home',
       description:
           '7kg weighted blanket with glass bead filling and a soft removable minky cover. Promotes deeper, calmer sleep.',
-      price: 15397,
-      originalPrice: 22397,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1616627561950-9f746e330187?w=800&h=800&fit=crop',
@@ -845,8 +854,8 @@ class MockData {
       category: 'Home',
       description:
           'Stoneware dinnerware set for four with dinner plates, side plates, bowls and mugs. Microwave and dishwasher safe.',
-      price: 19317,
-      originalPrice: 26597,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&h=800&fit=crop',
@@ -900,8 +909,8 @@ class MockData {
       category: 'Beauty',
       description:
           '15% vitamin C serum with hyaluronic acid and vitamin E. Brightens skin tone and fades dark spots in 4 weeks.',
-      price: 5597,
-      originalPrice: 8397,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop',
@@ -981,8 +990,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Sulfate-free duo with biotin and rice protein that adds body and shine to fine hair. Safe for coloured hair.',
-      price: 6997,
-      originalPrice: 9797,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1600951265741-542cebd17ae7?w=800&h=800&fit=crop',
@@ -1009,8 +1018,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Twelve vegan brushes with ultra-soft synthetic bristles for face, eyes and brows. Includes a travel pouch.',
-      price: 9237,
-      originalPrice: 13997,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1522338151030-e1a54571a7d2?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&h=800&fit=crop',
@@ -1061,8 +1070,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Long-lasting gel polish set with six trendy shades, chip-resistant and curing under a UV/LED lamp.',
-      price: 7837,
-      originalPrice: 11197,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1519014816548-bf5fe0590565?w=800&h=800&fit=crop',
@@ -1110,8 +1119,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Fresh floral-fruity scent with notes of bergamot, jasmine and sandalwood. Long-lasting everyday fragrance.',
-      price: 10917,
-      originalPrice: 15397,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=800&h=800&fit=crop',
@@ -1137,8 +1146,8 @@ class MockData {
       category: 'Beauty',
       description:
           '2200W ionic dryer with 3 heat and 2 speed settings, cool-shot button and concentrator nozzle. Frizz-free finish.',
-      price: 8397,
-      originalPrice: 12597,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1522338242992-e1a54571a7d2?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1585751119414-ef2636f8aede?w=800&h=800&fit=crop',
@@ -1167,8 +1176,8 @@ class MockData {
       category: 'Sports',
       description:
           'High-density TPE mat with dual texture, alignment lines and carry strap. Non-slip in both dry and sweaty conditions.',
-      price: 9797,
-      originalPrice: 13997,
+      price: 6000,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=800&fit=crop',
@@ -1195,8 +1204,8 @@ class MockData {
       category: 'Sports',
       description:
           'Roll-top waterproof backpack with laptop sleeve (16"), side pockets, and breathable mesh back panel.',
-      price: 18197,
-      originalPrice: 25197,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1622260614153-03223fb72052?w=800&h=800&fit=crop',
@@ -1223,8 +1232,8 @@ class MockData {
       category: 'Sports',
       description:
           'Space-saving adjustable dumbbell pair from 2.5kg to 20kg with a secure twist-lock mechanism and storage tray.',
-      price: 25197,
-      originalPrice: 36397,
+      price: 6000,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&h=800&fit=crop',
@@ -1248,7 +1257,7 @@ class MockData {
       category: 'Sports',
       description:
           'Five latex resistance bands from light to heavy with handles, door anchor and carry bag. Full-body training kit.',
-      price: 6157,
+      price: 6000,
       originalPrice: 8957,
       images: [
         'https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=800&h=800&fit=crop',
@@ -1273,8 +1282,8 @@ class MockData {
       category: 'Sports',
       description:
           'Aggressive-grip trail shoes with responsive foam midsole, rock plate and water-repellent upper. Built for off-road miles.',
-      price: 26597,
-      originalPrice: 36397,
+      price: 4999,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&h=800&fit=crop',
@@ -1304,8 +1313,8 @@ class MockData {
       category: 'Sports',
       description:
           'Ventilated road cycling helmet with 26 air vents, dial-fit adjustment and MIPS-style liner. Weighs only 260g.',
-      price: 13997,
-      originalPrice: 19597,
+      price: 6000,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1557803175-2f09e4d0e62c?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1511994298241-608e28f14fde?w=800&h=800&fit=crop',
@@ -1383,7 +1392,7 @@ class MockData {
       category: 'Sports',
       description:
           'High-density EVA foam roller with a textured surface for deep tissue massage and improved recovery.',
-      price: 6997,
+      price: 6000,
       originalPrice: 9797,
       images: [
         'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=800&h=800&fit=crop',
@@ -1410,8 +1419,8 @@ class MockData {
       category: 'Sports',
       description:
           'Adjustable kettlebell with weight plates from 6kg to 12kg, ergonomic handle and non-slip base.',
-      price: 11197,
-      originalPrice: 15397,
+      price: 6000,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&h=800&fit=crop',
@@ -1437,8 +1446,8 @@ class MockData {
       category: 'Toys',
       description:
           'Classic building blocks set with 500 colourful pieces, base plates and an idea booklet. Compatible with major brands.',
-      price: 11197,
-      originalPrice: 15397,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1587654780291-39c9404d7dd0?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&h=800&fit=crop',
@@ -1466,8 +1475,8 @@ class MockData {
       category: 'Toys',
       description:
           '1:16 scale remote control car with 360° flips, full-proportional steering and 25-minute runtime. Includes rechargeable battery.',
-      price: 9237,
-      originalPrice: 13157,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1581235707262-8a0176c53d26?w=800&h=800&fit=crop',
@@ -1491,7 +1500,7 @@ class MockData {
       category: 'Toys',
       description:
           'Ultra-soft plush teddy bear with embroidered features and a bean-filled bottom so it sits up. Safe for all ages.',
-      price: 5037,
+      price: 5000,
       originalPrice: 6997,
       images: [
         'https://images.unsplash.com/photo-1559715541-e53c572073aa?w=800&h=800&fit=crop',
@@ -1518,7 +1527,7 @@ class MockData {
       category: 'Toys',
       description:
           'Premium 1000-piece puzzle with a vibrant illustrated landscape. Thick pieces with a matte finish. 70×50cm when complete.',
-      price: 5597,
+      price: 5000,
       originalPrice: 7837,
       images: [
         'https://images.unsplash.com/photo-1606503153255-59d8b8b82176?w=800&h=800&fit=crop',
@@ -1545,8 +1554,8 @@ class MockData {
       category: 'Toys',
       description:
           'Highly articulated 15cm action figure with 22 points of movement, interchangeable hands and a display stand.',
-      price: 6437,
-      originalPrice: 8957,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1608889335941-32ac5f405744?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1612544448445-b823006c5838?w=800&h=800&fit=crop',
@@ -1573,8 +1582,8 @@ class MockData {
       category: 'Toys',
       description:
           'Award-winning strategy game for 2-6 players. Build, trade and conquer in about 45 minutes. Ages 10+.',
-      price: 10357,
-      originalPrice: 13997,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1611371805429-8b5c1b2c34ba?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=800&h=800&fit=crop',
@@ -1626,8 +1635,8 @@ class MockData {
       category: 'Toys',
       description:
           'Compact wooden play kitchen with stove, sink, oven and 12 accessories. Encourages imaginative role play.',
-      price: 20997,
-      originalPrice: 27997,
+      price: 4999,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1555459858-0f68d766b9ff?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&h=800&fit=crop',
@@ -1650,8 +1659,8 @@ class MockData {
       category: 'Toys',
       description:
           'Set of four die-cast construction trucks — dump truck, excavator, bulldozer and crane — with moving parts.',
-      price: 7557,
-      originalPrice: 10357,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1566576782887-0f8b0e79bed1?w=800&h=800&fit=crop',
@@ -1674,8 +1683,8 @@ class MockData {
       category: 'Toys',
       description:
           '37-key mini keyboard with demo songs, animal sounds and a built-in microphone. 4 AA batteries, ages 3+.',
-      price: 8397,
-      originalPrice: 12037,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=800&h=800&fit=crop',
@@ -1700,8 +1709,8 @@ class MockData {
       category: 'Books',
       description:
           'Bestselling literary novel about a lighthouse keeper and the secrets of a vanished fishing town. 384 pages, paperback.',
-      price: 4477,
-      originalPrice: 6437,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1729,8 +1738,8 @@ class MockData {
       category: 'Books',
       description:
           '120 simple, delicious weeknight recipes with full-colour photos, meal plans and pantry tips for busy cooks.',
-      price: 6997,
-      originalPrice: 9797,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1589998059171-988d887df646?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&h=800&fit=crop',
@@ -1753,8 +1762,8 @@ class MockData {
       category: 'Books',
       description:
           'Practical guide to building lasting habits, beating procrastination and designing your ideal daily routine.',
-      price: 5317,
-      originalPrice: 7557,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1531988042231-d35a3cb30e93?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1778,8 +1787,8 @@ class MockData {
       category: 'Books',
       description:
           'Epic sci-fi saga of humanity\'s first interstellar colony and the signal from beyond the void. 512 pages.',
-      price: 5597,
-      originalPrice: 7837,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1531988042231-d35a3cb30e93?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=800&h=800&fit=crop',
@@ -1806,8 +1815,8 @@ class MockData {
       category: 'Books',
       description:
           'Gentle daily practices, meditations and journaling prompts to reduce stress and live more present.',
-      price: 4197,
-      originalPrice: 6157,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1830,8 +1839,8 @@ class MockData {
       category: 'Books',
       description:
           'Forty heart-warming short stories with beautiful illustrations, perfect for ages 3-7. Hardback edition.',
-      price: 6157,
-      originalPrice: 8397,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1854,8 +1863,8 @@ class MockData {
       category: 'Books',
       description:
           'Large-format atlas with 200+ detailed maps, country profiles, flags and fascinating geography facts.',
-      price: 9237,
-      originalPrice: 12877,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1878,8 +1887,8 @@ class MockData {
       category: 'Books',
       description:
           'Gripping mystery-thriller following a detective who receives case files from the future. 400 pages, page-turner.',
-      price: 4757,
-      originalPrice: 6717,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1903,8 +1912,8 @@ class MockData {
       category: 'Books',
       description:
           'Fun, illustrated introduction to programming with 20 hands-on projects using block coding. Ages 8-12.',
-      price: 6717,
-      originalPrice: 9237,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1515879218367-8466d910auj2?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -1954,8 +1963,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Medium-roast 100% Arabica whole beans with notes of chocolate and hazelnut. Single-origin, fair-trade certified.',
-      price: 5317,
-      originalPrice: 7557,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1559056199-644a0c2768f4?w=800&h=800&fit=crop',
@@ -1983,8 +1992,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Cold-pressed first harvest olive oil with a fruity, peppery finish. Ideal for dressings and finishing dishes.',
-      price: 4197,
-      originalPrice: 5877,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1474979266404-7f28f3e05887?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&h=800&fit=crop',
@@ -2007,7 +2016,7 @@ class MockData {
       category: 'Grocery',
       description:
           'Hand-picked sencha green tea in 100 individually wrapped bags. Rich in antioxidants with a smooth, grassy taste.',
-      price: 3357,
+      price: 3000,
       originalPrice: 4757,
       images: [
         'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&h=800&fit=crop',
@@ -2080,7 +2089,7 @@ class MockData {
       category: 'Grocery',
       description:
           'Raw unfiltered honey from wildflower meadows. Naturally crystallising with a delicate floral aroma.',
-      price: 3077,
+      price: 3000,
       originalPrice: 4477,
       images: [
         'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&h=800&fit=crop',
@@ -2129,8 +2138,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Aged premium basmati rice with long, fluffy grains and a distinct aroma. Perfect for biryani and pilaf.',
-      price: 4757,
-      originalPrice: 6717,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a8?w=800&h=800&fit=crop',
@@ -2178,8 +2187,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Naturally hydrating pure coconut water with no added sugar, in six 330ml eco-packs. Potassium-rich refreshment.',
-      price: 3637,
-      originalPrice: 5037,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1536659498355-d0a743d5c2f5?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=800&h=800&fit=crop',
@@ -2231,8 +2240,8 @@ class MockData {
       category: 'Home',
       description:
           '10-piece induction-ready cookware set with tempered glass lids and non-stick coating.',
-      price: 22397,
-      originalPrice: 50397,
+      price: 4999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1584990347449-a5d9eb90003b?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&h=800&fit=crop',
@@ -2256,8 +2265,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Stretch cotton chinos with a modern slim fit. Wrinkle-resistant and machine washable.',
-      price: 8397,
-      originalPrice: 19597,
+      price: 8000,
+      originalPrice: 15000,
       images: [
         'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&h=800&fit=crop',
@@ -2312,7 +2321,7 @@ class MockData {
       description:
           'Sweat-proof wireless earbuds with ear hooks and 20h total playtime. Perfect for workouts.',
       price: 8397,
-      originalPrice: 22397,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=800&h=800&fit=crop',
@@ -2363,8 +2372,8 @@ class MockData {
       category: 'Home',
       description:
           'Smart robot vacuum with LiDAR navigation, app control and 180min runtime. Auto-charging.',
-      price: 41997,
-      originalPrice: 97997,
+      price: 6999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=800&h=800&fit=crop',
@@ -2389,8 +2398,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Six long-wearing matte liquid lipsticks in trendy shades. Lightweight and non-drying.',
-      price: 5597,
-      originalPrice: 15397,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1599733594230-6b823276abcc?w=800&h=800&fit=crop',
@@ -2414,8 +2423,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Sonic electric toothbrush with 5 modes, 2-minute timer and 4 replacement heads.',
-      price: 6997,
-      originalPrice: 16797,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1559590648-2864f24a1c3a?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&h=800&fit=crop',
@@ -2464,8 +2473,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Genuine leather crossbody bag with adjustable strap and multiple compartments.',
-      price: 11197,
-      originalPrice: 27997,
+      price: 8000,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&h=800&fit=crop',
@@ -2518,7 +2527,7 @@ class MockData {
       description:
           '48-colour watercolour set with brushes, pad and mixing palette. Non-toxic and washable.',
       price: 3637,
-      originalPrice: 8397,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&h=800&fit=crop',
@@ -2541,8 +2550,8 @@ class MockData {
       category: 'Electronics',
       description:
           'Ergonomic racing-style gaming chair with lumbar support, 4D armrests and 180° recline.',
-      price: 36397,
-      originalPrice: 83997,
+      price: 6999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1598550476439-6849545f041c?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=800&fit=crop',
@@ -2567,8 +2576,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Leak-proof insulated lunch bag with multiple pockets. Keeps food cold for 8+ hours.',
-      price: 4197,
-      originalPrice: 9797,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=800&h=800&fit=crop',
@@ -2591,8 +2600,8 @@ class MockData {
       category: 'Sports',
       description:
           'Windproof and water-resistant running jacket with reflective details and breathable mesh.',
-      price: 9797,
-      originalPrice: 25197,
+      price: 6000,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&h=800&fit=crop',
@@ -2617,7 +2626,7 @@ class MockData {
       description:
           'Compact waterproof speaker with 360° sound, 20-hour battery and built-in microphone.',
       price: 11197,
-      originalPrice: 22397,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800&h=800&fit=crop',
@@ -2642,7 +2651,7 @@ class MockData {
       description:
           'Triple-insulated 750ml bottle, keeps drinks cold 24hrs or hot 12hrs. BPA-free.',
       price: 5597,
-      originalPrice: 12597,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?w=800&h=800&fit=crop',
@@ -2666,8 +2675,8 @@ class MockData {
       category: 'Home',
       description:
           'Smart robot vacuum with LiDAR mapping, app control and 180-minute runtime.',
-      price: 69997,
-      originalPrice: 139997,
+      price: 8999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=800&h=800&fit=crop',
@@ -2691,8 +2700,8 @@ class MockData {
       category: 'Beauty',
       description:
           'Vitamin C serum with hyaluronic acid. Brightens skin and reduces dark spots.',
-      price: 6997,
-      originalPrice: 15397,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=800&h=800&fit=crop',
@@ -2716,8 +2725,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Premium cotton casual shirt with a modern fit. Available in 8 colours.',
-      price: 8397,
-      originalPrice: 18197,
+      price: 8000,
+      originalPrice: 15000,
       images: [
         'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&h=800&fit=crop',
@@ -2740,8 +2749,8 @@ class MockData {
       category: 'Sports',
       description:
           'Extra-thick 8mm non-slip yoga mat with carrying strap. 183cm x 61cm.',
-      price: 6437,
-      originalPrice: 13997,
+      price: 6000,
+      originalPrice: 10000,
       images: [
         'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=800&h=800&fit=crop',
@@ -2765,8 +2774,8 @@ class MockData {
       category: 'Home',
       description:
           '7-in-1 multi-cooker: pressure cooker, slow cooker, rice cooker and more. 6L capacity.',
-      price: 22397,
-      originalPrice: 41997,
+      price: 4999,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1585515320310-259814833e62?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1595087363368-38e3d4ce0d70?w=800&h=800&fit=crop',
@@ -2791,8 +2800,8 @@ class MockData {
       category: 'Toys',
       description:
           '500-piece creative building set with storage box. Ages 4+. Non-toxic plastic.',
-      price: 6997,
-      originalPrice: 15397,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=800&h=800&fit=crop',
@@ -2815,8 +2824,8 @@ class MockData {
       category: 'Electronics',
       description:
           'Active noise cancelling earbuds with 30-hour battery, wireless charging and IPX5 rating.',
-      price: 16797,
-      originalPrice: 36397,
+      price: 4999,
+      originalPrice: 10999,
       images: [
         'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1606220588913-b3aacb4341ac?w=800&h=800&fit=crop',
@@ -2840,8 +2849,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Classic denim jacket with button closure and chest pockets. Relaxed fit.',
-      price: 12597,
-      originalPrice: 27997,
+      price: 8000,
+      originalPrice: 7999,
       images: [
         'https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&h=800&fit=crop',
@@ -2864,8 +2873,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Whey protein concentrate with 24g protein per serving. Chocolate flavour.',
-      price: 9797,
-      originalPrice: 20997,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=800&h=800&fit=crop',
@@ -2889,8 +2898,8 @@ class MockData {
       category: 'Toys',
       description:
           'Handcrafted wooden chess set with weighted pieces and storage board.',
-      price: 8397,
-      originalPrice: 18197,
+      price: 5000,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=800&h=800&fit=crop',
@@ -2939,7 +2948,7 @@ class MockData {
       description:
           'Set of 6 moisturising lip glosses in nude and pink shades. Long-lasting shine.',
       price: 4197,
-      originalPrice: 9797,
+      originalPrice: 8000,
       images: [
         'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop',
@@ -2962,8 +2971,8 @@ class MockData {
       category: 'Fashion',
       description:
           'Sleek titanium watch with sapphire glass, Japanese movement and 100m water resistance.',
-      price: 25197,
-      originalPrice: 55997,
+      price: 8000,
+      originalPrice: 14999,
       images: [
         'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800&h=800&fit=crop',
@@ -3060,8 +3069,8 @@ class MockData {
       category: 'Books',
       description:
           'Box set of 5 bestselling graphic novels. Full colour, hardcover editions.',
-      price: 9797,
-      originalPrice: 22397,
+      price: 4000,
+      originalPrice: 6000,
       images: [
         'https://images.unsplash.com/photo-1614583225154-5fcd019e5e92?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=800&fit=crop',
@@ -3085,8 +3094,8 @@ class MockData {
       category: 'Grocery',
       description:
           'Premium Japanese matcha green tea bags. Rich in antioxidants and smooth flavour.',
-      price: 3637,
-      originalPrice: 6997,
+      price: 3000,
+      originalPrice: 5000,
       images: [
         'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&h=800&fit=crop',
         'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&h=800&fit=crop',
@@ -3101,6 +3110,170 @@ class MockData {
           date: DateTime(2026, 5, 12),
         ),
       ],
+    ),
+
+    // ─── Azadi Deals (14th August Independence Day) ─────────────────────────
+    Product(
+      id: 'p_azadi_1',
+      name: 'Green & White Kurta',
+      brand: 'DesiWear',
+      category: 'Fashion',
+      description:
+          'Premium cotton kurta in green and white with subtle star patterns. Perfect for Independence Day celebrations.',
+      price: 2500,
+      originalPrice: 5000,
+      images: [
+        'https://images.unsplash.com/photo-1621975506276-262816c0ed3f?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800&h=800&fit=crop',
+      ],
+      rating: 4.7,
+      reviewCount: 234,
+      reviews: [
+        Review(
+          userName: 'Ahmed R.',
+          rating: 5,
+          comment: 'Beautiful fabric and perfect fit for the occasion.',
+          date: DateTime(2026, 8, 5),
+        ),
+      ],
+      variants: [
+        ProductVariant(name: 'Size', options: ['S', 'M', 'L', 'XL', 'XXL']),
+      ],
+      isFeatured: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_2',
+      name: 'Patriotic Lawn Collection',
+      brand: 'DesiWear',
+      category: 'Fashion',
+      description:
+          '2-piece lawn suit with vibrant green and white prints. Includes embroidered dupatta. Premium quality fabric.',
+      price: 3500,
+      originalPrice: 7000,
+      images: [
+        'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&h=800&fit=crop',
+      ],
+      rating: 4.8,
+      reviewCount: 189,
+      reviews: [
+        Review(
+          userName: 'Sara M.',
+          rating: 5,
+          comment: 'Stunning print and very comfortable for all-day wear.',
+          date: DateTime(2026, 8, 3),
+        ),
+      ],
+      variants: [
+        ProductVariant(name: 'Size', options: ['S', 'M', 'L', 'XL']),
+      ],
+      isFeatured: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_3',
+      name: 'Traditional Ajrak Print Scarf',
+      brand: 'HeritageCraft',
+      category: 'Fashion',
+      description:
+          'Handcrafted ajrak print scarf in deep red and green. Pure cotton with traditional block printing technique.',
+      price: 1200,
+      originalPrice: 2500,
+      images: [
+        'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&h=800&fit=crop',
+      ],
+      rating: 4.6,
+      reviewCount: 312,
+      reviews: [
+        Review(
+          userName: 'Fatima A.',
+          rating: 5,
+          comment: 'Authentic ajrak quality. The colors are so vibrant.',
+          date: DateTime(2026, 8, 1),
+        ),
+      ],
+      isTrending: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_4',
+      name: 'Azadi Special Mango Pack',
+      brand: 'FreshPak',
+      category: 'Grocery',
+      description:
+          'Premium Sindhri and Chaunsa mangoes, 6kg box. Perfect for Independence Day gifting.',
+      price: 1500,
+      originalPrice: 3000,
+      images: [
+        'https://images.unsplash.com/photo-1553279768-865429fa0078?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=800&h=800&fit=crop',
+      ],
+      rating: 4.9,
+      reviewCount: 567,
+      reviews: [
+        Review(
+          userName: 'Hassan K.',
+          rating: 5,
+          comment: 'Best mangoes of the season. Perfectly ripe and sweet.',
+          date: DateTime(2026, 8, 4),
+        ),
+      ],
+      isFlashSale: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_5',
+      name: 'National Flag Badge Set',
+      brand: 'PatrioticHub',
+      category: 'Fashion',
+      description:
+          'Set of 12 high-quality metal flag badges with pin back. Great for Independence Day events and gifts.',
+      price: 500,
+      originalPrice: 1200,
+      images: [
+        'https://images.unsplash.com/photo-1579541814924-49fef17c5be5?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=800&h=800&fit=crop',
+      ],
+      rating: 4.5,
+      reviewCount: 890,
+      reviews: [
+        Review(
+          userName: 'Usman T.',
+          rating: 5,
+          comment: 'Good quality metal and the colors are accurate.',
+          date: DateTime(2026, 8, 2),
+        ),
+      ],
+      isFlashSale: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_6',
+      name: 'Independence Day Wall Art',
+      brand: 'PatrioticHub',
+      category: 'Home',
+      description:
+          'Framed patriotic wall art with Pakistan map and national motifs. Ready to hang, 40x30cm.',
+      price: 2000,
+      originalPrice: 4500,
+      images: [
+        'https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=800&h=800&fit=crop',
+      ],
+      rating: 4.7,
+      reviewCount: 145,
+      reviews: [
+        Review(
+          userName: 'Ayesha N.',
+          rating: 5,
+          comment: 'Beautiful artwork. Adds a patriotic touch to my living room.',
+          date: DateTime(2026, 8, 6),
+        ),
+      ],
+      isFeatured: true,
+      isAzadiSale: true,
     ),
   ];
 
@@ -3142,10 +3315,12 @@ class MockData {
 
   static List<Product> get featured => products.where((p) => p.isFeatured).toList();
 
+  static List<Product> get azadiSale => products.where((p) => p.isAzadiSale).toList();
+
   static final List<Deal> deals = [
     Deal(
       id: 'deal_1',
-      productId: 'prod_1',
+      productId: 'p1',
       title: 'Mega Electronics Sale',
       description: 'Up to 50% off on selected electronics',
       discountPercent: 50,
@@ -3155,7 +3330,7 @@ class MockData {
     ),
     Deal(
       id: 'deal_2',
-      productId: 'prod_2',
+      productId: 'p2',
       title: 'Fashion Week Special',
       description: 'Flat 40% off on fashion items',
       discountPercent: 40,
@@ -3165,7 +3340,7 @@ class MockData {
     ),
     Deal(
       id: 'deal_3',
-      productId: 'prod_3',
+      productId: 'p3',
       title: 'Home Makeover',
       description: '30% off on home decor and furniture',
       discountPercent: 30,
@@ -3175,7 +3350,7 @@ class MockData {
     ),
     Deal(
       id: 'deal_4',
-      productId: 'prod_4',
+      productId: 'p4',
       title: 'Beauty Bonanza',
       description: 'Buy 1 Get 1 Free on cosmetics',
       discountPercent: 50,
@@ -3185,7 +3360,7 @@ class MockData {
     ),
     Deal(
       id: 'deal_5',
-      productId: 'prod_5',
+      productId: 'p5',
       title: 'Sports Gear Fest',
       description: 'Up to 45% off on sports equipment',
       discountPercent: 45,
@@ -3193,10 +3368,44 @@ class MockData {
       endDate: DateTime(2026, 8, 25),
       isActive: true,
     ),
+    Deal(
+      id: 'deal_azadi',
+      productId: 'p_azadi_1',
+      title: 'Azadi Deals',
+      description: 'Up to 60% off on Independence Day specials',
+      discountPercent: 60,
+      startDate: DateTime(2026, 8, 10),
+      endDate: DateTime(2026, 8, 15),
+      isActive: true,
+    ),
   ];
 
-  static List<Deal> get activeDeals => deals.where((d) => d.isActive).toList();
+  static List<Deal> get activeDeals {
+    final dayOfWeek = DateTime.now().weekday;
+    final active = deals.where((d) => d.isActive).toList();
+    if (active.isEmpty) return [];
+    final index = (dayOfWeek - 1) % active.length;
+    return [active[index]];
+  }
 
   static List<Deal> get pastDeals => deals.where((d) => !d.isActive).toList();
+
+  static Deal get dailyDeal {
+    final dayOfWeek = DateTime.now().weekday;
+    final active = deals.where((d) => d.isActive).toList();
+    if (active.isEmpty) return deals.first;
+    final index = (dayOfWeek - 1) % active.length;
+    return active[index];
+  }
+
+  static List<Product> get megaDeals {
+    final featured = products.where((p) => p.isFeatured).toList();
+    final deals = featured
+        .where((p) => p.originalPrice != null && (p.originalPrice! - p.price) > 2000)
+        .toList();
+    deals.sort((a, b) =>
+        (b.originalPrice! - b.price).compareTo(a.originalPrice! - a.price));
+    return deals;
+  }
 }
 

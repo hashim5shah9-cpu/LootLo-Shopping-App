@@ -81,6 +81,13 @@ class AppRouter {
             path: '/rewards',
             builder: (context, state) => const RewardsScreen(),
           ),
+          GoRoute(
+            path: '/azadi-sale',
+            builder: (context, state) => const ProductListScreen(
+              title: 'Azadi Sale',
+              args: ProductListArgs(azadiSaleOnly: true, title: 'Azadi Sale'),
+            ),
+          ),
         ],
       ),
       GoRoute(
