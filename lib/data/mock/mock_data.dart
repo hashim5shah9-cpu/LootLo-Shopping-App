@@ -3275,6 +3275,161 @@ class MockData {
       isFeatured: true,
       isAzadiSale: true,
     ),
+    Product(
+      id: 'p_azadi_7',
+      name: 'Pakistan National Flag (Large)',
+      brand: 'PatrioticHub',
+      category: 'Home',
+      description:
+          'Premium quality Pakistani national flag, 5x3 feet. Durable polyester with reinforced brass grommets.',
+      price: 800,
+      originalPrice: 1500,
+      images: [
+        'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop',
+      ],
+      rating: 4.9,
+      reviewCount: 1234,
+      reviews: [
+        Review(
+          userName: 'Ali K.',
+          rating: 5,
+          comment: 'Excellent quality flag. Bright colors and very durable material.',
+          date: DateTime(2026, 8, 7),
+        ),
+      ],
+      isFlashSale: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_8',
+      name: 'Pakistani Flag Wristband Set (10pc)',
+      brand: 'PatrioticHub',
+      category: 'Fashion',
+      description:
+          'Set of 10 green and white silicone wristbands with crescent and star design. Perfect for rallies.',
+      price: 400,
+      originalPrice: 1000,
+      images: [
+        'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1579617460221-7f11e0c6b94f?w=800&h=800&fit=crop',
+      ],
+      rating: 4.6,
+      reviewCount: 678,
+      reviews: [
+        Review(
+          userName: 'Zainab M.',
+          rating: 5,
+          comment: 'Kids loved wearing these on Independence Day. Great value.',
+          date: DateTime(2026, 8, 6),
+        ),
+      ],
+      isFlashSale: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_9',
+      name: 'Azadi Special Bunting (10m)',
+      brand: 'PatrioticHub',
+      category: 'Home',
+      description:
+          'Decorative bunting with Pakistani flag colors and crescent-moon design. 10 meters long, reusable.',
+      price: 600,
+      originalPrice: 1200,
+      images: [
+        'https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=800&h=800&fit=crop',
+      ],
+      rating: 4.5,
+      reviewCount: 432,
+      reviews: [
+        Review(
+          userName: 'Nadia H.',
+          rating: 5,
+          comment: 'Perfect for decorating our street for 14th August celebrations.',
+          date: DateTime(2026, 8, 5),
+        ),
+      ],
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_10',
+      name: 'Green Crescent Pin Badge (Gold)',
+      brand: 'HeritageCraft',
+      category: 'Fashion',
+      description:
+          'Elegant gold-plated crescent and star pin badge. Perfect accessory for Independence Day outfits.',
+      price: 350,
+      originalPrice: 800,
+      images: [
+        'https://images.unsplash.com/photo-1574259127547-2b7b84d8b45f?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&h=800&fit=crop',
+      ],
+      rating: 4.8,
+      reviewCount: 567,
+      reviews: [
+        Review(
+          userName: 'Omar F.',
+          rating: 5,
+          comment: 'Beautiful badge, looks elegant on my lapel.',
+          date: DateTime(2026, 8, 4),
+        ),
+      ],
+      isTrending: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_11',
+      name: 'Patriotic Green Cap',
+      brand: 'DesiWear',
+      category: 'Fashion',
+      description:
+          'Green baseball cap with embroidered Pakistani flag. Adjustable strap, breathable mesh back.',
+      price: 700,
+      originalPrice: 1500,
+      images: [
+        'https://images.unsplash.com/photo-1588850561407-ed78c334e67a?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1521369909029-2afed882baee?w=800&h=800&fit=crop',
+      ],
+      rating: 4.7,
+      reviewCount: 345,
+      reviews: [
+        Review(
+          userName: 'Bilal A.',
+          rating: 5,
+          comment: 'Comfortable cap with nice embroidery. Wore it all day on 14th.',
+          date: DateTime(2026, 8, 6),
+        ),
+      ],
+      isFlashSale: true,
+      isAzadiSale: true,
+    ),
+    Product(
+      id: 'p_azadi_12',
+      name: 'Independence Day Gift Hamper',
+      brand: 'FreshPak',
+      category: 'Grocery',
+      description:
+          'Special gift hamper with Pakistani snacks, chocolates, flag badge and green ribbon. Perfect gift.',
+      price: 2500,
+      originalPrice: 5000,
+      images: [
+        'https://images.unsplash.com/photo-1549488344-cbb6c34cf1ac?w=800&h=800&fit=crop',
+        'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=800&h=800&fit=crop',
+      ],
+      rating: 4.8,
+      reviewCount: 234,
+      reviews: [
+        Review(
+          userName: 'Fatima Z.',
+          rating: 5,
+          comment: 'Beautifully packaged. The snacks were delicious and the badge is a nice touch.',
+          date: DateTime(2026, 8, 5),
+        ),
+      ],
+      isFeatured: true,
+      isAzadiSale: true,
+    ),
   ];
 
   static const List<Address> addresses = [

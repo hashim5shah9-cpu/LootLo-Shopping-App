@@ -443,97 +443,11 @@ class _SearchBar extends StatelessWidget {
   }
 
   void _openSearch(BuildContext context) {
-    final controller = TextEditingController();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) {
-        final isDark = Theme.of(ctx).brightness == Brightness.dark;
-        return Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E1E2E) : Colors.white,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 40,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: 16),
-                  decoration: BoxDecoration(
-                    color: isDark ? Colors.white24 : Colors.black12,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                TextField(
-                  controller: controller,
-                  autofocus: true,
-                  decoration: InputDecoration(
-                    hintText: 'Search products, brands...',
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    filled: true,
-                    fillColor: isDark ? Colors.white10 : Colors.grey.shade100,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                  onSubmitted: (value) {
-                    Navigator.pop(ctx);
-                    if (value.trim().isNotEmpty) {
-                      context.push('/shop?q=${Uri.encodeComponent(value.trim())}');
-                    }
-                  },
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _QuickChip(
-                      label: 'Electronics',
-                      isDark: isDark,
-                      onTap: () {
-                        Navigator.pop(ctx);
-                        context.push('/shop', extra: const ProductListArgs(category: 'Electronics', title: 'Electronics'));
-                      },
-                    ),
-                    _QuickChip(
-                      label: 'Fashion',
-                      isDark: isDark,
-                      onTap: () {
-                        Navigator.pop(ctx);
-                        context.push('/shop', extra: const ProductListArgs(category: 'Fashion', title: 'Fashion'));
-                      },
-                    ),
-                    _QuickChip(
-                      label: 'Flash Sale',
-                      isDark: isDark,
-                      onTap: () {
-                        Navigator.pop(ctx);
-                        context.push('/shop', extra: const ProductListArgs(flashSaleOnly: true, title: 'Flash Sale'));
-                      },
-                    ),
-                    _QuickChip(
-                      label: 'Home',
-                      isDark: isDark,
-                      onTap: () {
-                        Navigator.pop(ctx);
-                        context.push('/shop', extra: const ProductListArgs(category: 'Home', title: 'Home'));
-                      },
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (ctx) => const _SearchSheet(),
     );
   }
 }
@@ -550,6 +464,229 @@ class _QuickChip extends StatelessWidget {
       label: Text(label, style: const TextStyle(fontSize: 13)),
       onPressed: onTap,
       backgroundColor: isDark ? Colors.white10 : Colors.grey.shade100,
+    );
+  }
+}
+
+class _SearchSheet extends StatefulWidget {
+  const _SearchSheet();
+
+  @override
+  State<_SearchSheet> createState() => _SearchSheetState();
+}
+
+class _SearchSheetState extends State<_SearchSheet> {
+  final TextEditingController _controller = TextEditingController();
+  String _query = '';
+  List<Product> _results = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onSearch);
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onSearch);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onSearch() {
+    final q = _controller.text.trim().toLowerCase();
+    setState(() {
+      _query = q;
+      if (q.isEmpty) {
+        _results = [];
+      } else {
+        _results = MockData.products
+            .where((p) =>
+                p.name.toLowerCase().contains(q) ||
+                p.description.toLowerCase().contains(q) ||
+                p.category.toLowerCase().contains(q))
+            .toList();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bottomPadding = MediaQuery.of(context).viewInsets.bottom;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomPadding),
+      child: Container(
+        height: MediaQuery.of(context).size.height * 0.7,
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF1E1E2E) : Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: Column(
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.only(top: 12, bottom: 16),
+              decoration: BoxDecoration(
+                color: isDark ? Colors.white24 : Colors.black12,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                controller: _controller,
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: 'Search products, brands...',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _query.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear_rounded),
+                          onPressed: () {
+                            _controller.clear();
+                          },
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: isDark ? Colors.white10 : Colors.grey.shade100,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (_query.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _QuickChip(
+                      label: 'Electronics',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/shop', extra: const ProductListArgs(category: 'Electronics', title: 'Electronics'));
+                      },
+                    ),
+                    _QuickChip(
+                      label: 'Fashion',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/shop', extra: const ProductListArgs(category: 'Fashion', title: 'Fashion'));
+                      },
+                    ),
+                    _QuickChip(
+                      label: 'Flash Sale',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/shop', extra: const ProductListArgs(flashSaleOnly: true, title: 'Flash Sale'));
+                      },
+                    ),
+                    _QuickChip(
+                      label: 'Home',
+                      isDark: isDark,
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/shop', extra: const ProductListArgs(category: 'Home', title: 'Home'));
+                      },
+                    ),
+                  ],
+                ),
+              )
+            else if (_results.isEmpty)
+              Expanded(
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.search_off_rounded, size: 64, color: Colors.grey.shade400),
+                      const SizedBox(height: 12),
+                      Text(
+                        'No results for "$_query"',
+                        style: TextStyle(color: Colors.grey.shade500, fontSize: 16),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              Expanded(
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        itemCount: _results.length,
+                        itemBuilder: (context, index) {
+                          final product = _results[index];
+                          return ListTile(
+                            leading: Container(
+                              width: 48,
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade200,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: product.images.isNotEmpty
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.network(
+                                        product.images.first,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
+                                      ),
+                                    )
+                                  : Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
+                            ),
+                            title: Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+                            subtitle: Text(
+                              'Rs ${product.price.toStringAsFixed(0)}${product.discountPercent > 0 ? '  -${product.discountPercent}%' : ''}',
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            onTap: () {
+                              Navigator.pop(context);
+                              context.push('/product/${product.id}');
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    if (_results.length > 3)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                              context.push('/shop', extra: ProductListArgs(initialQuery: _query, title: 'Search: $_query'));
+                            },
+                            style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                            child: Text('View all ${_results.length} results'),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

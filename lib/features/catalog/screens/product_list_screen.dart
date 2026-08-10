@@ -19,6 +19,7 @@ class ProductListArgs {
     this.trendingOnly = false,
     this.featuredOnly = false,
     this.azadiSaleOnly = false,
+    this.initialQuery = '',
   });
 
   final String? category;
@@ -27,6 +28,7 @@ class ProductListArgs {
   final bool trendingOnly;
   final bool featuredOnly;
   final bool azadiSaleOnly;
+  final String initialQuery;
 }
 
 class ProductListScreen extends StatefulWidget {
@@ -59,9 +61,12 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialQuery.isNotEmpty) {
-      _searchController.text = widget.initialQuery;
-      _query = widget.initialQuery;
+    final query = widget.initialQuery.isNotEmpty
+        ? widget.initialQuery
+        : widget.args?.initialQuery ?? '';
+    if (query.isNotEmpty) {
+      _searchController.text = query;
+      _query = query;
     }
     _searchController.addListener(() {
       setState(() => _query = _searchController.text);
