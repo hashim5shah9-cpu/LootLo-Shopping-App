@@ -581,7 +581,7 @@ class MockData {
       id: 'p24',
       name: 'Running Shorts with Liner',
       brand: 'AeroFit',
-      category: 'Fashion',
+      category: 'Sports',
       description:
           'Featherlight running shorts with a built-in liner, zip pocket and reflective details. Moisture-wicking fabric.',
       price: 8000,
@@ -2547,7 +2547,7 @@ class MockData {
       id: 'p94',
       name: 'Gaming Chair Pro',
       brand: 'GameZone',
-      category: 'Electronics',
+      category: 'Home',
       description:
           'Ergonomic racing-style gaming chair with lumbar support, 4D armrests and 180° recline.',
       price: 6999,
@@ -2573,7 +2573,7 @@ class MockData {
       id: 'p95',
       name: 'Insulated Lunch Bag',
       brand: 'FreshFields',
-      category: 'Grocery',
+      category: 'Home',
       description:
           'Leak-proof insulated lunch bag with multiple pockets. Keeps food cold for 8+ hours.',
       price: 3000,
