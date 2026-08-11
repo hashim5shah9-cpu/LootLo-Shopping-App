@@ -296,16 +296,12 @@ class _CartSummary extends StatelessWidget {
             _SummaryRow(label: 'Subtotal', value: '${AppConfig.currencySymbol}${cart.subtotal.toStringAsFixed(2)}'),
             const SizedBox(height: 4),
             _SummaryRow(
-              label: 'Shipping',
-              value: cart.shipping == 0
+              label: 'Delivery Charge',
+              value: cart.deliveryCharge == 0
                   ? 'FREE'
-                  : '${AppConfig.currencySymbol}${cart.shipping.toStringAsFixed(2)}',
-              highlight: cart.shipping == 0,
+                  : '${AppConfig.currencySymbol}${cart.deliveryCharge.toStringAsFixed(2)}',
+              highlight: cart.deliveryCharge == 0,
             ),
-            const SizedBox(height: 4),
-            _SummaryRow(
-                label: 'Tax',
-                value: '${AppConfig.currencySymbol}${cart.tax.toStringAsFixed(2)}'),
             const Divider(height: 16),
             _SummaryRow(
               label: 'Total',

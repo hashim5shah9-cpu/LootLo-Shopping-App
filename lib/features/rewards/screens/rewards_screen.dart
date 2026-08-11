@@ -46,17 +46,14 @@ class RewardsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            ...rewards.map((reward) {
-              final now = DateTime.now();
-              final today = DateTime(now.year, now.month, now.day);
-              final rewardDate = DateTime(reward.date.year, reward.date.month, reward.date.day);
-              final isToday = rewardDate == today;
-              return _RewardTile(
-                reward: reward,
-                isToday: isToday,
-                onClaim: () => rewardsProvider.claimReward(reward.day),
-              );
-            }),
+             ...rewards.map((reward) {
+               final canClaim = reward.day == rewardsProvider.claimableDay && !reward.isClaimed;
+               return _RewardTile(
+                 reward: reward,
+                 canClaim: canClaim,
+                 onClaim: () => rewardsProvider.claimReward(reward.day),
+               );
+             }),
             const SizedBox(height: 32),
           ],
         ),
@@ -234,18 +231,17 @@ class _DayDot extends StatelessWidget {
 class _RewardTile extends StatelessWidget {
   const _RewardTile({
     required this.reward,
-    required this.isToday,
+    required this.canClaim,
     required this.onClaim,
   });
 
   final DailyReward reward;
-  final bool isToday;
+  final bool canClaim;
   final VoidCallback onClaim;
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final canClaim = isToday && !reward.isClaimed;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -330,7 +326,7 @@ class _RewardTile extends StatelessWidget {
             child: Text(
               reward.isClaimed
                   ? 'Claimed'
-                  : isToday
+                  : canClaim
                       ? '+${reward.coins}'
                       : 'Locked',
               style: TextStyle(
@@ -338,7 +334,7 @@ class _RewardTile extends StatelessWidget {
                 fontWeight: FontWeight.w700,
                 color: reward.isClaimed
                     ? AppColors.success
-                    : isToday
+                    : canClaim
                         ? AppColors.primary
                         : (isDark ? AppColors.textMutedDark : AppColors.textMutedLight),
               ),

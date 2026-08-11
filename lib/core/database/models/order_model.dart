@@ -52,7 +52,7 @@ class OrderModel extends HiveObject {
   double shipping;
 
   @HiveField(5)
-  double tax;
+  double deliveryCharge;
 
   @HiveField(6)
   double total;
@@ -75,7 +75,7 @@ class OrderModel extends HiveObject {
     required this.items,
     required this.subtotal,
     required this.shipping,
-    required this.tax,
+    required this.deliveryCharge,
     required this.total,
     required this.paymentMethod,
     this.status = 'pending',

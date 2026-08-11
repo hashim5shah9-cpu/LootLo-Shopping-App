@@ -8,12 +8,14 @@ import '../models/coin_reward.dart';
 class RewardsProvider extends ChangeNotifier {
   static const String _boxName = 'rewards';
   static const String _dailyKey = 'daily_rewards';
+  static const String _streakStartKey = 'streak_start';
   static const int coinsPerPkr = 100;
   static const int pkrValuePer100Coins = 10;
 
   List<DailyReward> _rewards = [];
   bool _isLoading = false;
   int _redeemedCoins = 0;
+  DateTime? _streakStartDate;
 
   List<DailyReward> get rewards => List.unmodifiable(_rewards);
 
@@ -49,6 +51,20 @@ class RewardsProvider extends ChangeNotifier {
 
   bool get isLoading => _isLoading;
 
+  int get claimableDay {
+    if (_rewards.isEmpty) return 1;
+    final claimed = _rewards.where((r) => r.isClaimed).toList();
+    if (claimed.isEmpty) return 1;
+    final lastClaimed = claimed.last;
+    if (lastClaimed.claimedAt == null) return claimed.length + 1;
+    final nextClaimTime = lastClaimed.claimedAt!.add(const Duration(hours: 24));
+    final now = DateTime.now();
+    if (now.isAfter(nextClaimTime) || now == nextClaimTime) {
+      return claimed.length + 1;
+    }
+    return claimed.length;
+  }
+
   @visibleForTesting
   List<DailyReward> get debugRewards => _rewards;
 
@@ -65,6 +81,7 @@ class RewardsProvider extends ChangeNotifier {
     try {
       final box = Hive.box(_boxName);
       final stored = box.get(_dailyKey) as String?;
+      final streakStart = box.get(_streakStartKey) as String?;
       if (stored != null) {
         final List<dynamic> decoded = jsonDecode(stored);
         _rewards = decoded
@@ -73,15 +90,23 @@ class RewardsProvider extends ChangeNotifier {
                   coins: e['coins'] as int,
                   isClaimed: e['isClaimed'] as bool,
                   date: DateTime.parse(e['date'] as String),
+                  claimedAt: e['claimedAt'] != null
+                      ? DateTime.parse(e['claimedAt'] as String)
+                      : null,
                 ))
             .toList();
-        _checkStreakReset();
       } else {
         _rewards = _generateDefaultRewards();
+        _streakStartDate = DateTime.now();
         await _save();
       }
+      if (streakStart != null) {
+        _streakStartDate = DateTime.tryParse(streakStart);
+      }
+      _checkStreakReset();
     } catch (e) {
       _rewards = _generateDefaultRewards();
+      _streakStartDate = DateTime.now();
     }
 
     _isLoading = false;
@@ -94,47 +119,43 @@ class RewardsProvider extends ChangeNotifier {
     return List.generate(7, (index) {
       final day = index + 1;
       final coins = day * 10;
-      final date = DateTime(today.year, today.month, today.day - (7 - day));
-      final isClaimed = date.isBefore(today);
       return DailyReward(
         day: day,
         coins: coins,
-        isClaimed: isClaimed,
-        date: date,
+        isClaimed: false,
+        date: today,
       );
     });
   }
 
   void _checkStreakReset() {
+    if (_streakStartDate == null) return;
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final yesterday = DateTime(today.year, today.month, today.day - 1);
-
-    final claimedDays = _rewards.where((r) => r.isClaimed).toList();
-    if (claimedDays.isEmpty) return;
-
-    final lastClaimedDate = DateTime(
-      claimedDays.last.date.year,
-      claimedDays.last.date.month,
-      claimedDays.last.date.day,
+    final streakStart = DateTime(
+      _streakStartDate!.year,
+      _streakStartDate!.month,
+      _streakStartDate!.day,
     );
-
-    if (lastClaimedDate.isBefore(yesterday)) {
+    final daysSinceStart = now.difference(streakStart).inDays;
+    if (daysSinceStart >= 7) {
       _rewards = _generateDefaultRewards();
+      _streakStartDate = now;
       _save();
     }
   }
 
   Future<void> claimReward(int day) async {
-    final today = DateTime.now();
-    final todayDate = DateTime(today.year, today.month, today.day);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     final index = day - 1;
     if (index < 0 || index >= _rewards.length) return;
     if (_rewards[index].isClaimed) return;
+    if (day != claimableDay) return;
 
     _rewards[index] = _rewards[index].copyWith(
       isClaimed: true,
-      date: todayDate,
+      date: today,
+      claimedAt: now,
     );
     await _save();
     notifyListeners();
@@ -159,9 +180,13 @@ class RewardsProvider extends ChangeNotifier {
               'coins': r.coins,
               'isClaimed': r.isClaimed,
               'date': r.date.toIso8601String(),
+              'claimedAt': r.claimedAt?.toIso8601String(),
             }).toList(),
       );
       await box.put(_dailyKey, encoded);
+      if (_streakStartDate != null) {
+        await box.put(_streakStartKey, _streakStartDate!.toIso8601String());
+      }
     } catch (e) {
       // ignore save errors
     }

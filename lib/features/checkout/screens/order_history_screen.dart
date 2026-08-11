@@ -394,7 +394,7 @@ class _OrderCardState extends State<_OrderCard> {
                           value: order.shipping,
                           isFree: order.shipping == 0,
                         ),
-                        _SummaryRow(label: 'Tax', value: order.tax),
+                         _SummaryRow(label: 'Delivery Charge', value: order.deliveryCharge),
                         const Divider(height: 20),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

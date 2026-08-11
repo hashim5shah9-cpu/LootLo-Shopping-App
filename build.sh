@@ -1,10 +1,5 @@
 #!/bin/bash
 set -e
 
-echo "Installing Flutter dependencies..."
-flutter pub get
-
-echo "Building Flutter web app..."
+export PATH="$HOME/flutter/bin:$PATH"
 flutter build web --release
-
-echo "Build complete!"

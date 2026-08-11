@@ -71,7 +71,7 @@ class OrderModelAdapter extends TypeAdapter<OrderModel> {
       items: (fields[2] as List).cast<OrderItemModel>(),
       subtotal: fields[3] as double,
       shipping: fields[4] as double,
-      tax: fields[5] as double,
+      deliveryCharge: fields[5] as double,
       total: fields[6] as double,
       paymentMethod: fields[7] as String,
       status: fields[8] as String,
@@ -95,7 +95,7 @@ class OrderModelAdapter extends TypeAdapter<OrderModel> {
       ..writeByte(4)
       ..write(obj.shipping)
       ..writeByte(5)
-      ..write(obj.tax)
+      ..write(obj.deliveryCharge)
       ..writeByte(6)
       ..write(obj.total)
       ..writeByte(7)

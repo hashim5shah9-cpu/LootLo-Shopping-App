@@ -152,8 +152,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         const Divider(height: 24),
                          _SummaryRow(label: 'Subtotal', value: cart.subtotal),
-                         _SummaryRow(label: 'Shipping', value: cart.shipping),
-                         _SummaryRow(label: 'Tax', value: cart.tax),
+                         _SummaryRow(label: 'Delivery Charge', value: cart.deliveryCharge),
                         if (_coinsToRedeem > 0)
                           _SummaryRow(
                             label: 'Coin Discount',
@@ -269,7 +268,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             items: cart.toOrderItems(),
                             subtotal: cart.subtotal,
                             shipping: cart.shipping,
-                            tax: cart.tax,
+                             deliveryCharge: cart.deliveryCharge,
                             total: discountedTotal,
                             paymentMethod: _paymentMethod,
                             address: address,

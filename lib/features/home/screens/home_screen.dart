@@ -184,43 +184,33 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         const SizedBox(height: 20),
         FadeInWidget(
           delay: const Duration(milliseconds: 200),
-          child: BannerCarousel(
-            banners: MockData.banners,
-            onBannerTap: (banner) {
-              switch (banner.id) {
-                case 'b1':
-                  context.push('/shop', extra: const ProductListArgs(flashSaleOnly: true, title: 'Flash Sale'));
-                  break;
-                case 'b2':
-                  context.push('/shop', extra: const ProductListArgs(title: 'New Season'));
-                  break;
-                case 'b3':
-                  context.push('/shop', extra: const ProductListArgs(title: 'Free Shipping'));
-                  break;
-                case 'b4':
-                  context.push('/azadi-sale');
-                  break;
-              }
-            },
+          child: RepaintBoundary(
+            child: BannerCarousel(
+              banners: MockData.banners,
+              onBannerTap: (banner) {
+                switch (banner.id) {
+                  case 'b1':
+                    context.push('/shop', extra: const ProductListArgs(flashSaleOnly: true, title: 'Flash Sale'));
+                    break;
+                  case 'b2':
+                    context.push('/shop', extra: const ProductListArgs(title: 'New Season'));
+                    break;
+                  case 'b3':
+                    context.push('/shop', extra: const ProductListArgs(title: 'Free Shipping'));
+                    break;
+                  case 'b4':
+                    context.push('/azadi-sale');
+                    break;
+                }
+              },
+            ),
           ),
         ),
         const SizedBox(height: 28),
         FadeInWidget(
-          delay: const Duration(milliseconds: 300),
-          child: SectionHeader(title: 'Categories'),
-        ),
-        const SizedBox(height: 8),
-        FadeInWidget(
-          delay: const Duration(milliseconds: 350),
-          child: CategoryGrid(
-            categories: MockData.categories,
-            onTap: (category) => context.push(
-              '/shop',
-              extra: ProductListArgs(
-                category: category.name,
-                title: category.name,
-              ),
-            ),
+          delay: const Duration(milliseconds: 470),
+          child: RepaintBoundary(
+            child: _HorizontalProductList(products: MockData.b2g1Products),
           ),
         ),
         const SizedBox(height: 28),
@@ -238,7 +228,30 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         const SizedBox(height: 12),
         FadeInWidget(
           delay: const Duration(milliseconds: 450),
-          child: _HorizontalProductList(products: MockData.flashSale),
+          child: RepaintBoundary(
+            child: _HorizontalProductList(products: MockData.flashSale),
+          ),
+        ),
+        const SizedBox(height: 28),
+        FadeInWidget(
+          delay: const Duration(milliseconds: 500),
+          child: SectionHeader(title: 'Categories'),
+        ),
+        const SizedBox(height: 8),
+        FadeInWidget(
+          delay: const Duration(milliseconds: 510),
+          child: RepaintBoundary(
+            child: CategoryGrid(
+              categories: MockData.categories,
+              onTap: (category) => context.push(
+                '/category/${category.name}',
+                extra: ProductListArgs(
+                  category: category.name,
+                  title: category.name,
+                ),
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: 28),
         FadeInWidget(
@@ -258,10 +271,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         const SizedBox(height: 12),
-        _AnimatedProductGrid(
-          products: MockData.trending,
-          staggerDelay: const Duration(milliseconds: 100),
-          startDelay: const Duration(milliseconds: 550),
+        RepaintBoundary(
+          child: _AnimatedProductGrid(
+            products: MockData.trending,
+            staggerDelay: const Duration(milliseconds: 100),
+            startDelay: const Duration(milliseconds: 550),
+          ),
         ),
         const SizedBox(height: 28),
         FadeInWidget(
@@ -276,10 +291,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         const SizedBox(height: 12),
-        _AnimatedProductGrid(
-          products: MockData.featured,
-          staggerDelay: const Duration(milliseconds: 100),
-          startDelay: const Duration(milliseconds: 700),
+        RepaintBoundary(
+          child: _AnimatedProductGrid(
+            products: MockData.featured,
+            staggerDelay: const Duration(milliseconds: 100),
+            startDelay: const Duration(milliseconds: 700),
+          ),
         ),
         const SizedBox(height: 40),
       ],
@@ -642,7 +659,9 @@ class _SearchSheetState extends State<_SearchSheet> {
                                       child: Image.network(
                                         product.images.first,
                                         fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) => Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
+                                        cacheWidth: 300,
+                                        cacheHeight: 300,
+                                        errorBuilder: (context, error, stackTrace) => Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
                                       ),
                                     )
                                   : Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),

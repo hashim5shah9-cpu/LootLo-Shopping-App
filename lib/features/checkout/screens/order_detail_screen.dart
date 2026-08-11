@@ -463,7 +463,7 @@ class _SummaryCard extends StatelessWidget {
           const SizedBox(height: 10),
           _SummaryRow(label: 'Subtotal', value: order.subtotal),
           _SummaryRow(label: 'Shipping', value: order.shipping, isFree: order.shipping == 0),
-          _SummaryRow(label: 'Tax', value: order.tax),
+          _SummaryRow(label: 'Delivery Charge', value: order.deliveryCharge),
           const Divider(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

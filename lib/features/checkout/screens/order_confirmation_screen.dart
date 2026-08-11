@@ -456,7 +456,7 @@ class _OrderSummaryCard extends StatelessWidget {
           const Divider(),
           _SummaryRow(label: 'Subtotal', value: order.subtotal),
           _SummaryRow(label: 'Shipping', value: order.shipping, isFree: order.shipping == 0),
-          _SummaryRow(label: 'Tax', value: order.tax),
+          _SummaryRow(label: 'Delivery Charge', value: order.deliveryCharge),
           const Divider(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -775,7 +775,7 @@ class _OrderCardState extends State<_OrderCard> {
                           value: order.shipping,
                           isFree: order.shipping == 0,
                         ),
-                        _SummaryRow(label: 'Tax', value: order.tax),
+          _SummaryRow(label: 'Delivery Charge', value: order.deliveryCharge),
                         const Divider(height: 20),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

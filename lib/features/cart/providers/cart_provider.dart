@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../checkout/models/order.dart';
 import '../../catalog/models/product.dart';
+import '../models/promo_code.dart';
 
 class CartItem {
   const CartItem({
@@ -25,6 +26,7 @@ class CartItem {
 
 class CartProvider extends ChangeNotifier {
   final List<CartItem> _items = [];
+  PromoCode? _appliedPromo;
 
   List<CartItem> get items => List.unmodifiable(_items);
 
@@ -34,11 +36,22 @@ class CartProvider extends ChangeNotifier {
 
   double get subtotal => _items.fold(0, (sum, item) => sum + item.subtotal);
 
-  double get shipping => subtotal >= 50 || subtotal == 0 ? 0 : 4.99;
+  double get shipping => subtotal >= 500 || subtotal == 0 ? 0 : 200;
 
-  double get tax => subtotal * 0.07;
+  double get deliveryCharge => subtotal >= 500 || subtotal == 0 ? 0 : 200;
 
-  double get total => subtotal + shipping + tax;
+  double get tax => 0;
+
+  double get promoDiscount => _appliedPromo?.calculateDiscount(subtotal) ?? 0;
+
+  double get total {
+    final discounted = subtotal + deliveryCharge - promoDiscount;
+    return discounted > 0 ? discounted : 0;
+  }
+
+  String? get appliedPromoCode => _appliedPromo?.code;
+
+  bool get hasPromo => _appliedPromo != null;
 
   CartItem? itemFor(Product product, String variant) {
     for (final item in _items) {
@@ -99,4 +112,17 @@ class CartProvider extends ChangeNotifier {
             variant: item.selectedVariant.isEmpty ? null : item.selectedVariant,
           ))
       .toList();
+
+  bool applyPromoCode(PromoCode code) {
+    if (!code.isValid) return false;
+    if (subtotal < code.minAmount) return false;
+    _appliedPromo = code;
+    notifyListeners();
+    return true;
+  }
+
+  void removePromoCode() {
+    _appliedPromo = null;
+    notifyListeners();
+  }
 }

@@ -88,6 +88,17 @@ class AppRouter {
               args: ProductListArgs(azadiSaleOnly: true, title: 'Azadi Sale'),
             ),
           ),
+          GoRoute(
+            path: '/category/:name',
+            builder: (context, state) {
+              final name = state.pathParameters['name']!;
+              return ProductListScreen(
+                title: name,
+                category: name,
+                args: ProductListArgs(category: name, title: name),
+              );
+            },
+          ),
         ],
       ),
       GoRoute(

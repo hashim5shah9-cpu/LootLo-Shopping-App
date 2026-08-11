@@ -120,7 +120,7 @@ class OrderProvider extends ChangeNotifier {
     required List<OrderItem> items,
     required double subtotal,
     required double shipping,
-    required double tax,
+    required double deliveryCharge,
     required double total,
     required PaymentMethod paymentMethod,
     required Address address,
@@ -130,7 +130,7 @@ class OrderProvider extends ChangeNotifier {
       items: items,
       subtotal: subtotal,
       shipping: shipping,
-      tax: tax,
+      deliveryCharge: deliveryCharge,
       total: total,
       status: OrderStatus.pending,
       paymentMethod: paymentMethod,
@@ -155,7 +155,7 @@ class OrderProvider extends ChangeNotifier {
             .toList(),
         subtotal: subtotal,
         shipping: shipping,
-        tax: tax,
+        deliveryCharge: deliveryCharge,
         total: total,
         paymentMethod: paymentMethod.name,
         address: _addressToModel(address),
@@ -169,18 +169,18 @@ class OrderProvider extends ChangeNotifier {
     final index = _orders.indexWhere((o) => o.id == orderId);
     if (index == -1) return;
     final order = _orders[index];
-    _orders[index] = Order(
-      id: order.id,
-      items: order.items,
-      subtotal: order.subtotal,
-      shipping: order.shipping,
-      tax: order.tax,
-      total: order.total,
-      status: status,
-      paymentMethod: order.paymentMethod,
-      shippingAddress: order.shippingAddress,
-      placedAt: order.placedAt,
-    );
+      _orders[index] = Order(
+        id: order.id,
+        items: order.items,
+        subtotal: order.subtotal,
+        shipping: order.shipping,
+        deliveryCharge: order.deliveryCharge,
+        total: order.total,
+        status: status,
+        paymentMethod: order.paymentMethod,
+        shippingAddress: order.shippingAddress,
+        placedAt: order.placedAt,
+      );
 
     await AppDatabase.updateOrderStatus(orderId, status.name);
     notifyListeners();
@@ -273,7 +273,7 @@ class OrderProvider extends ChangeNotifier {
             .toList(),
         subtotal: model.subtotal,
         shipping: model.shipping,
-        tax: model.tax,
+        deliveryCharge: model.deliveryCharge,
         total: model.total,
         status: OrderStatus.values.byName(model.status),
         paymentMethod: PaymentMethod.values.byName(model.paymentMethod),

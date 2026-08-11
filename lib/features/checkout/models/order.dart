@@ -68,7 +68,7 @@ class Order {
     required this.items,
     required this.subtotal,
     required this.shipping,
-    required this.tax,
+    required this.deliveryCharge,
     required this.total,
     required this.status,
     required this.paymentMethod,
@@ -84,7 +84,7 @@ class Order {
   final List<OrderItem> items;
   final double subtotal;
   final double shipping;
-  final double tax;
+  final double deliveryCharge;
   final double total;
   final OrderStatus status;
   final PaymentMethod paymentMethod;
@@ -100,7 +100,7 @@ class Order {
     List<OrderItem>? items,
     double? subtotal,
     double? shipping,
-    double? tax,
+    double? deliveryCharge,
     double? total,
     OrderStatus? status,
     PaymentMethod? paymentMethod,
@@ -116,7 +116,7 @@ class Order {
       items: items ?? this.items,
       subtotal: subtotal ?? this.subtotal,
       shipping: shipping ?? this.shipping,
-      tax: tax ?? this.tax,
+      deliveryCharge: deliveryCharge ?? this.deliveryCharge,
       total: total ?? this.total,
       status: status ?? this.status,
       paymentMethod: paymentMethod ?? this.paymentMethod,
@@ -134,7 +134,7 @@ class Order {
         'items': items.map((i) => i.toJson()).toList(),
         'subtotal': subtotal,
         'shipping': shipping,
-        'tax': tax,
+        'deliveryCharge': deliveryCharge,
         'total': total,
         'status': status.name,
         'paymentMethod': paymentMethod.name,
@@ -153,7 +153,7 @@ class Order {
             .toList(),
         subtotal: (json['subtotal'] as num).toDouble(),
         shipping: (json['shipping'] as num).toDouble(),
-        tax: (json['tax'] as num).toDouble(),
+        deliveryCharge: (json['deliveryCharge'] as num).toDouble(),
         total: (json['total'] as num).toDouble(),
         status: OrderStatus.values.byName(json['status'] as String),
         paymentMethod:
