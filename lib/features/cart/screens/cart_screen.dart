@@ -46,15 +46,22 @@ class CartScreen extends StatelessWidget {
                             top: 8,
                             bottom: 24,
                           ),
-                          itemCount: cart.items.length + 1,
+                          itemCount: cart.items.length + 2,
                           separatorBuilder: (_, _) => const SizedBox(height: 12),
                           itemBuilder: (context, index) {
                             if (index == 0) {
                               return _PromoCodeCard();
                             }
-                            final item = cart.items[index - 1];
+                            if (index == 1 && cart.hasFreeDelivery) {
+                              return _FreeDeliveryBanner();
+                            }
+                            final itemIndex = cart.hasFreeDelivery ? index - 2 : index - 1;
+                            if (itemIndex < 0 || itemIndex >= cart.items.length) {
+                              return const SizedBox.shrink();
+                            }
+                            final item = cart.items[itemIndex];
                             return FadeInWidget(
-                              delay: Duration(milliseconds: 60 * (index - 1)),
+                              delay: Duration(milliseconds: 60 * itemIndex),
                               duration: const Duration(milliseconds: 350),
                               offsetY: 0.15,
                               child: _CartItemTile(item: item),
@@ -77,6 +84,41 @@ class CartScreen extends StatelessWidget {
 class _PromoCodeCard extends StatefulWidget {
   @override
   State<_PromoCodeCard> createState() => _PromoCodeCardState();
+}
+
+class _FreeDeliveryBanner extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.success.withValues(alpha: 0.15),
+            AppColors.success.withValues(alpha: 0.05),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.local_shipping_rounded, color: AppColors.success, size: 20),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Text(
+              'FREE DELIVERY on selected items!',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: AppColors.success,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _PromoCodeCardState extends State<_PromoCodeCard> {
@@ -160,17 +202,50 @@ class _CartItemTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: scheme.surface,
+        color: item.isFreeGift
+            ? AppColors.success.withValues(alpha: 0.05)
+            : scheme.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+        border: Border.all(
+          color: item.isFreeGift
+              ? AppColors.success.withValues(alpha: 0.3)
+              : scheme.outlineVariant.withValues(alpha: 0.5),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppImage(
-            imageUrl: product.images.first,
-            width: 84,
-            height: 84,
+          Stack(
+            children: [
+              AppImage(
+                imageUrl: product.images.first,
+                width: 84,
+                height: 84,
+              ),
+              if (item.isFreeGift)
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: const BoxDecoration(
+                      color: AppColors.success,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(16),
+                        bottomRight: Radius.circular(8),
+                      ),
+                    ),
+                    child: const Text(
+                      'FREE',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -191,37 +266,52 @@ class _CartItemTile extends StatelessWidget {
                         ),
                       ),
                     ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      tooltip: 'Remove',
-                      onPressed: () => cart.remove(product.id, item.selectedVariant),
-                      icon: Icon(
-                        Icons.delete_outline_rounded,
-                        size: 20,
-                        color: scheme.outline,
+                    if (!item.isFreeGift)
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: 'Remove',
+                        onPressed: () => cart.remove(product.id, item.selectedVariant),
+                        icon: Icon(
+                          Icons.delete_outline_rounded,
+                          size: 20,
+                          color: scheme.outline,
+                        ),
                       ),
-                    ),
                   ],
                 ),
                 if (item.selectedVariant.isNotEmpty)
                   Text(
-                    item.selectedVariant,
-                    style: TextStyle(fontSize: 12, color: scheme.outline),
+                    item.isFreeGift ? 'B2G1 FREE' : item.selectedVariant,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: item.isFreeGift ? AppColors.success : scheme.outline,
+                      fontWeight: item.isFreeGift ? FontWeight.w700 : FontWeight.w400,
+                    ),
                   ),
                 const SizedBox(height: 6),
                 Row(
                   children: [
                     Expanded(
-                      child: PriceText(price: item.product.price, size: 15),
+                      child: item.isFreeGift
+                          ? Text(
+                              'FREE',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.success,
+                              ),
+                            )
+                          : PriceText(price: item.product.price, size: 15),
                     ),
-                    _CartQuantityControl(
-                      value: item.quantity,
-                      onChanged: (quantity) => cart.updateQuantity(
-                        product.id,
-                        item.selectedVariant,
-                        quantity,
+                    if (!item.isFreeGift)
+                      _CartQuantityControl(
+                        value: item.quantity,
+                        onChanged: (quantity) => cart.updateQuantity(
+                          product.id,
+                          item.selectedVariant,
+                          quantity,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ],
@@ -302,6 +392,14 @@ class _CartSummary extends StatelessWidget {
                   : '${AppConfig.currencySymbol}${cart.deliveryCharge.toStringAsFixed(2)}',
               highlight: cart.deliveryCharge == 0,
             ),
+            if (cart.b2g1Discount > 0) ...[
+              const SizedBox(height: 4),
+              _SummaryRow(
+                label: 'B2G1 Discount',
+                value: '-${AppConfig.currencySymbol}${cart.b2g1Discount.toStringAsFixed(2)}',
+                highlight: true,
+              ),
+            ],
             const Divider(height: 16),
             _SummaryRow(
               label: 'Total',

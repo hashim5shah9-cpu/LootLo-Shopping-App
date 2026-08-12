@@ -144,15 +144,33 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     child: Column(
                       children: [
                         for (final item in cart.items)
+                          if (!item.isFreeGift)
+                            _SummaryItemRow(
+                              name: item.product.name,
+                              quantity: item.quantity,
+                              price: item.subtotal,
+                              variant: item.selectedVariant,
+                            ),
+                        if (cart.b2g1Discount > 0)
                           _SummaryItemRow(
-                            name: item.product.name,
-                            quantity: item.quantity,
-                            price: item.subtotal,
-                            variant: item.selectedVariant,
+                            name: 'B2G1 Free Product',
+                            quantity: 1,
+                            price: -cart.b2g1Discount,
+                            variant: 'FREE',
                           ),
                         const Divider(height: 24),
                          _SummaryRow(label: 'Subtotal', value: cart.subtotal),
-                         _SummaryRow(label: 'Delivery Charge', value: cart.deliveryCharge),
+                         _SummaryRow(
+                           label: 'Delivery Charge',
+                           value: cart.deliveryCharge,
+                           highlight: cart.deliveryCharge == 0,
+                         ),
+                        if (cart.b2g1Discount > 0)
+                          _SummaryRow(
+                            label: 'B2G1 Discount',
+                            value: -cart.b2g1Discount,
+                            highlight: true,
+                          ),
                         if (_coinsToRedeem > 0)
                           _SummaryRow(
                             label: 'Coin Discount',
