@@ -209,6 +209,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
         const SizedBox(height: 28),
         FadeInWidget(
+          delay: const Duration(milliseconds: 460),
+          child: SectionHeader(
+            title: 'Buy 2 Get 1 Free',
+            actionLabel: 'View all',
+            onAction: () => context.push('/b2g1'),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FadeInWidget(
           delay: const Duration(milliseconds: 470),
           child: RepaintBoundary(
             child: _HorizontalProductList(products: MockData.b2g1Products),
@@ -610,11 +619,11 @@ class _SearchSheetState extends State<_SearchSheet> {
                       },
                     ),
                     _QuickChip(
-                      label: 'Home',
+                      label: 'Mobile',
                       isDark: isDark,
                       onTap: () {
                         Navigator.pop(context);
-                        context.push('/shop', extra: const ProductListArgs(category: 'Home', title: 'Home'));
+                        context.push('/shop', extra: const ProductListArgs(category: 'Mobile Accessories', title: 'Mobile Accessories'));
                       },
                     ),
                   ],
