@@ -1986,17 +1986,29 @@ class MockData {
       .where((p) => p.category.toLowerCase() == categoryId.toLowerCase())
       .toList();
 
+  static List<Product>? _flashSaleCache;
   static List<Product> get flashSale =>
-      products.where((p) => p.isFlashSale).toList();
+      _flashSaleCache ??= products.where((p) => p.isFlashSale).toList();
 
+  static List<Product>? _trendingCache;
   static List<Product> get trending =>
-      products.where((p) => p.isTrending).toList();
+      _trendingCache ??= products.where((p) => p.isTrending).toList();
 
-  static List<Product> get featured => products.where((p) => p.isFeatured).toList();
+  static List<Product>? _featuredCache;
+  static List<Product> get featured =>
+      _featuredCache ??= products.where((p) => p.isFeatured).toList();
 
-  static List<Product> get azadiSale => products.where((p) => p.isAzadiSale).toList();
+  static List<Product>? _azadiSaleCache;
+  static List<Product> get azadiSale =>
+      _azadiSaleCache ??= products.where((p) => p.isAzadiSale).toList();
 
-  static List<Product> get freeDelivery => products.where((p) => p.isFreeDelivery).toList();
+  static List<Product>? _freeDeliveryCache;
+  static List<Product> get freeDelivery =>
+      _freeDeliveryCache ??= products.where((p) => p.isFreeDelivery).toList();
+
+  static List<Product>? _b2g1Cache;
+  static List<Product> get b2g1Products =>
+      _b2g1Cache ??= products.where((p) => p.isB2G1).toList();
 
   static final List<Deal> deals = [
     Deal(
@@ -2078,7 +2090,4 @@ class MockData {
         (b.originalPrice! - b.price).compareTo(a.originalPrice! - a.price));
     return deals;
   }
-
-  static List<Product> get b2g1Products =>
-      products.where((p) => p.isB2G1).toList();
 }

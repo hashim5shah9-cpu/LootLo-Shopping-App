@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../core/widgets/gradient_scaffold.dart';
 import '../../../core/widgets/price_text.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -189,12 +190,10 @@ class _B2G1ScreenState extends State<B2G1Screen> {
                                         borderRadius: BorderRadius.vertical(
                                           top: Radius.circular(16),
                                         ),
-                                        child: Image.network(
-                                          product.images.first,
-                                          fit: BoxFit.cover,
+                                        child: AppImage(
+                                          imageUrl: product.images.first,
                                           width: double.infinity,
-                                          cacheWidth: 400,
-                                          cacheHeight: 400,
+                                          height: double.infinity,
                                         ),
                                       ),
                                     ),

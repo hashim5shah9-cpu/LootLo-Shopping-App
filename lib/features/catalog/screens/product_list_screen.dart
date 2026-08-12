@@ -55,6 +55,7 @@ class ProductListScreen extends StatefulWidget {
 
 class _ProductListScreenState extends State<ProductListScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   String _query = '';
   bool _showFilters = false;
 
@@ -76,6 +77,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -153,47 +155,42 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     message:
                         'Try adjusting your search or clearing the filters.',
                   )
-                : Builder(
-                    builder: (context) {
-                      final controller = ScrollController();
-                      return Scrollbar(
-                        controller: controller,
-                        thumbVisibility: true,
-                        child: CustomScrollView(
-                          controller: controller,
-                          slivers: [
-                            SliverPadding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 8,
+                : Scrollbar(
+                    controller: _scrollController,
+                    thumbVisibility: true,
+                    child: CustomScrollView(
+                      controller: _scrollController,
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          sliver: SliverGrid(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: Breakpoints.gridColumns(
+                                MediaQuery.of(context).size.width,
                               ),
-                              sliver: SliverGrid(
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: Breakpoints.gridColumns(
-                                    MediaQuery.of(context).size.width,
-                                  ),
-                                  mainAxisSpacing: 12,
-                                  crossAxisSpacing: 12,
-                                  childAspectRatio: 0.72,
-                                ),
-                                delegate: SliverChildBuilderDelegate(
-                                  (context, index) {
-                                    final product = results[index];
-                                    return ProductCard(
-                                      product: product,
-                                      onTap: () =>
-                                          context.push('/product/${product.id}'),
-                                    );
-                                  },
-                                  childCount: results.length,
-                                ),
-                              ),
+                              mainAxisSpacing: 12,
+                              crossAxisSpacing: 12,
+                              childAspectRatio: 0.72,
                             ),
-                          ],
+                            delegate: SliverChildBuilderDelegate(
+                              (context, index) {
+                                final product = results[index];
+                                return ProductCard(
+                                  product: product,
+                                  onTap: () =>
+                                      context.push('/product/${product.id}'),
+                                );
+                              },
+                              childCount: results.length,
+                            ),
+                          ),
                         ),
-                      );
-                    },
+                      ],
+                    ),
                   ),
           ),
           _SortBar(

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/animations.dart';
+import '../../../core/widgets/app_image.dart';
 import '../../../core/widgets/responsive/responsive_layout.dart';
 import '../../../core/widgets/responsive/responsive_grid.dart';
 import '../../../core/widgets/section_header.dart';
@@ -646,26 +647,22 @@ class _SearchSheetState extends State<_SearchSheet> {
                         itemBuilder: (context, index) {
                           final product = _results[index];
                           return ListTile(
-                            leading: Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: product.images.isNotEmpty
-                                  ? ClipRRect(
+                            leading: product.images.isNotEmpty
+                                ? AppImage(
+                                    imageUrl: product.images.first,
+                                    width: 48,
+                                    height: 48,
+                                    borderRadius: 8,
+                                  )
+                                : Container(
+                                    width: 48,
+                                    height: 48,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade200,
                                       borderRadius: BorderRadius.circular(8),
-                                      child: Image.network(
-                                        product.images.first,
-                                        fit: BoxFit.cover,
-                                        cacheWidth: 300,
-                                        cacheHeight: 300,
-                                        errorBuilder: (context, error, stackTrace) => Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
-                                      ),
-                                    )
-                                  : Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
-                            ),
+                                    ),
+                                    child: Icon(Icons.shopping_bag_rounded, color: Colors.grey.shade400),
+                                  ),
                             title: Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis),
                             subtitle: Text(
                               'Rs ${product.price.toStringAsFixed(0)}${product.discountPercent > 0 ? '  -${product.discountPercent}%' : ''}',

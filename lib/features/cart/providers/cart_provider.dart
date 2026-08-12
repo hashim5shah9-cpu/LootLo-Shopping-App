@@ -42,10 +42,6 @@ class CartProvider extends ChangeNotifier {
   bool get hasFreeDelivery =>
       _items.any((item) => item.product.isFreeDelivery && !item.isFreeGift);
 
-  bool get _allItemsFreeDelivery =>
-      _items.isNotEmpty &&
-      _items.every((item) => item.product.isFreeDelivery || item.isFreeGift);
-
   double get shipping => (subtotal >= 500 || subtotal == 0 || hasFreeDelivery) ? 0 : 200;
 
   double get deliveryCharge => (subtotal >= 500 || subtotal == 0 || hasFreeDelivery) ? 0 : 200;
